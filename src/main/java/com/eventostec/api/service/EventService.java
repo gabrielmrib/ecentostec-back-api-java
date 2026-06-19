@@ -76,4 +76,11 @@ public class EventService {
         Page<Event> eventPage = this.eventRepository.findAll(pageable);
         return  eventPage.map(event -> new EventResponseDTO(event.getId(),event.getTitle(), event.getDescription(),event.getDate(),"","", event.getRemote(),event.getEventUrl())).stream().toList();
     }
+
+    public List<EventResponseDTO> getUpcomingEvents(int page, int size){
+        Date date = new Date();
+        Pageable pageable = PageRequest.of(page,size);
+        Page<Event> eventPage = this.eventRepository.findUpcomingEvents(pageable, date);
+        return eventPage.map(event -> new EventResponseDTO(event.getId(),event.getTitle(), event.getDescription(),event.getDate(),"","", event.getRemote(),event.getEventUrl())).stream().toList();
+    }
 }

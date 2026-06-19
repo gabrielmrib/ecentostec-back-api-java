@@ -35,11 +35,17 @@ public class EventController {
         return ResponseEntity.status(HttpStatus.CREATED).body(newEvent);
     }
 
-    @GetMapping
-    public ResponseEntity<List<EventResponseDTO>> getEvents(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "0") int size){
-
+    @GetMapping("/all")
+    public ResponseEntity<List<EventResponseDTO>> getEvents(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size){
         List<EventResponseDTO> allEvents = this.eventService.getEvents(page,size);
-
         return  ResponseEntity.ok(allEvents);
     }
+
+    @GetMapping
+    public  ResponseEntity<List<EventResponseDTO>> getUpcomingEvents(@RequestParam(defaultValue = "0") int page,
+                                                                     @RequestParam(defaultValue = "10") int size){
+        List<EventResponseDTO> upcomingEvents = this.eventService.getUpcomingEvents(page,size);
+        return ResponseEntity.ok(upcomingEvents);
+    }
+
 }
