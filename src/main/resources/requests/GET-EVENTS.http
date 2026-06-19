@@ -1,0 +1,3 @@
+### Busca TODOS os eventos paginados
+GET http://localhost:8080/api/event?page=0&size=10
+Content-Type: application/json
