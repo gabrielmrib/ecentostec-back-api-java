@@ -1,0 +1,9 @@
+### Adicionar cupom a um evento específico
+POST http://localhost:8080/api/coupon/23793b4b-2f9b-40e2-927d-0b148e617331
+Content-Type: application/json
+
+{
+  "code": "PROMO20",
+  "discount": 20,
+  "valid": 1781619952
+}
