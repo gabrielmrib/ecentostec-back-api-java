@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -23,11 +24,15 @@ public class CouponService {
          Coupon newCoupon = new Coupon();
          newCoupon.setCode(data.code());
          newCoupon.setDiscount(data.discount());
-         newCoupon.setValid(new Date(data.valid()));
+         newCoupon.setValid(new Date(String.valueOf(data.valid())));
          newCoupon.setEvent(event);
 
 
         couponRepository.save(newCoupon);
          return newCoupon;
+    }
+    public List<Coupon> consultCoupons(UUID eventid ,Date date){
+        List<Coupon> coupons = couponRepository.findByEventIdAndValidAfter(eventid, date);
+        return coupons;
     }
 }

@@ -1,6 +1,7 @@
 package com.eventostec.api.controller;
 
 import com.eventostec.api.domain.event.Event;
+import com.eventostec.api.domain.event.EventDetailsDTO;
 import com.eventostec.api.domain.event.EventRequestDTO;
 import com.eventostec.api.domain.event.EventResponseDTO;
 import com.eventostec.api.service.EventService;
@@ -14,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/event")
@@ -61,6 +63,12 @@ public class EventController {
 
         List<EventResponseDTO> events = eventService.getFiltredEvents(page,size,title,city,uf, enddate,startDate);
         return ResponseEntity.ok(events);
+    }
+    @GetMapping("/{eventid}")
+    public ResponseEntity<EventDetailsDTO> getEventDetails(@PathVariable UUID eventid){
+        EventDetailsDTO eventDetails = this.eventService.getEventDetails(eventid);
+
+        return ResponseEntity.ok(eventDetails);
     }
 
 }
