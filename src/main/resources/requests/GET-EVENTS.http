@@ -9,3 +9,7 @@ Content-Type: application/json
 ### Busca eventos FILTRADOS
 GET http://localhost:8080/api/event/filter?page=0&size=10&uf=SP&city=Praia
 Content-Type: application/json
+
+### Busca TODOS os eventos paginados
+GET http://18.117.74.221:8080/api/event/all?page=0&size=10
+Content-Type: application/json

@@ -35,3 +35,41 @@ Content-Disposition: form-data; name="image"; filename="foto.jpeg"
 Content-Type: image/jpeg
 
 < ./foto.jpeg
+
+### Cadastrar um novo evento
+POST http://18.117.74.221:8080/api/event
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="title"
+
+AWS SUMMIT
+--WebAppBoundary
+Content-Disposition: form-data; name="description"
+
+TECH
+--WebAppBoundary
+Content-Disposition: form-data; name="date"
+
+1787172634000
+--WebAppBoundary
+Content-Disposition: form-data; name="remote"
+
+false
+--WebAppBoundary
+Content-Disposition: form-data; name="city"
+
+Praia Grande
+--WebAppBoundary
+Content-Disposition: form-data; name="state"
+
+SP
+--WebAppBoundary
+Content-Disposition: form-data; name="eventUrl"
+
+https://google.com
+--WebAppBoundary
+Content-Disposition: form-data; name="image"; filename="foto.jpeg"
+Content-Type: image/jpeg
+
+< ./foto.jpeg
